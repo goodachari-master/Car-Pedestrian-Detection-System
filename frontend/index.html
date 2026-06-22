@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car & Pedestrian Detection with Age/Gender</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚗 Car & Pedestrian Detection System</h1>
+            <p>Powered by YOLOv8m + MiVOLO V2 | Age & Gender Estimation</p>
+        </header>
+
+        <div class="status-bar">
+            <div class="status-indicator">
+                <span class="status-dot green"></span>
+                <span id="modelStatus">Pretrained Model Ready</span>
+            </div>
+            <div class="system-stats">
+                <span>💻 CPU: <span id="cpuUsage">0</span>%</span>
+                <span>💾 RAM: <span id="ramUsage">0</span>GB</span>
+            </div>
+        </div>
+
+        <!-- NEW: Age/Gender Toggle -->
+        <div class="feature-toggle">
+            <label class="toggle-switch">
+                <input type="checkbox" id="ageGenderToggle" checked>
+                <span class="toggle-slider"></span>
+            </label>
+            <span class="toggle-label">🎂 Enable Age & Gender Detection (MiVOLO V2)</span>
+            <span id="mivoloStatus" class="mivolo-status"></span>
+        </div>
+
+        <!-- Upload Section -->
+        <div class="upload-section">
+            <div class="upload-buttons">
+                <button id="uploadImageBtn" class="btn-primary">📸 Upload Image</button>
+                <button id="uploadVideoBtn" class="btn-primary">🎬 Upload Video</button>
+                <input type="file" id="fileInput" accept="image/jpeg,image/png,video/mp4,video/avi" style="display: none;">
+            </div>
+            <div id="filename" class="filename"></div>
+        </div>
+
+        <!-- Preview Section -->
+        <div class="preview-section">
+            <div class="preview-container">
+                <img id="imagePreview" style="display: none; max-width: 100%;">
+                <video id="videoPreview" style="display: none; max-width: 100%;" controls></video>
+                <div id="noPreview" class="no-preview">No image/video selected</div>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div class="results-section">
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-value" id="carCount">0</div>
+                    <div class="stat-label">🚗 Cars Detected</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="personCount">0</div>
+                    <div class="stat-label">🚶 Pedestrians</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="totalCount">0</div>
+                    <div class="stat-label">📊 Total Objects</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="inferenceTime">0.00</div>
+                    <div class="stat-label">⏱️ Inference Time (s)</div>
+                </div>
+            </div>
+            
+            <!-- NEW: Age/Gender Summary Card -->
+            <div id="ageGenderSummary" class="age-gender-summary" style="display: none;">
+                <h3>🎂 Age & Gender Summary</h3>
+                <div class="summary-stats">
+                    <div class="summary-item">
+                        <span class="summary-label">Average Age:</span>
+                        <span class="summary-value" id="avgAge">-</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Gender Split:</span>
+                        <span class="summary-value" id="genderSplit">-</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Age Range:</span>
+                        <span class="summary-value" id="ageRange">-</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="detection-output">
+                <h3>Detection Results:</h3>
+                <div id="detectionList" class="detection-list"></div>
+            </div>
+        </div>
+
+        <!-- Voice Control Panel -->
+        <div class="voice-control-panel">
+            <div class="voice-buttons">
+                <button id="voiceToggle" class="voice-btn on" onclick="toggleVoice()">
+                    🔊 Voice: ON
+                </button>
+                <button id="repeatBtn" class="voice-btn-small" onclick="repeatLastAnnouncement()">
+                    🔁 Repeat Last
+                </button>
+            </div>
+            <div class="voice-settings">
+                <label>🔊 Volume:</label>
+                <input type="range" id="voiceVolume" min="0" max="100" value="100">
+                <label>⚡ Rate:</label>
+                <input type="range" id="voiceRate" min="0.5" max="2" step="0.1" value="0.9">
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/display.js"></script>
+    <script src="js/voice.js"></script>
+</body>
+</html>

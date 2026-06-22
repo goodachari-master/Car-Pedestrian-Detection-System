@@ -1,0 +1,16 @@
+# Existing dependencies
+flask>=2.3.0
+flask-cors>=4.0.0
+opencv-python>=4.8.0
+numpy>=1.24.0
+ultralytics>=8.0.0
+torch>=2.0.0
+torchvision>=0.15.0
+pillow>=10.0.0
+psutil>=5.9.0
+python-dotenv>=1.0.0
+
+# MiVOLO V2 dependencies [citation:1]
+transformers==4.51.0
+accelerate==1.8.1
+huggingface_hub>=0.20.0
